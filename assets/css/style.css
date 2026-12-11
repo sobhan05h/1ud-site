@@ -121,8 +121,8 @@ body {
 .brand-icon {
   display: block;
   flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
+  width: 75px;
+  height: 75px;
   object-fit: contain;
   border-radius: 8px;
 }
@@ -147,6 +147,7 @@ body {
   background: var(--gradient-text);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  font-size: 25px;
 }
 
 .nav-links {
