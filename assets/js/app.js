@@ -8,7 +8,12 @@ function getSiteData() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
-      return JSON.parse(saved);
+      const data = JSON.parse(saved);
+      if (data.hero?.avatarUrl === "assets/media/avatar.jpg") {
+        data.hero.avatarUrl = "assets/media/avatar.png";
+        saveSiteData(data);
+      }
+      return data;
     }
   } catch (e) {
     console.warn("Could not read localStorage:", e);

@@ -23,7 +23,7 @@ window.DEFAULT_SITE_DATA = {
     "name": "سبحان",
     "roleTitle": "توسعه‌دهنده نرم‌افزار و پژوهشگر هوش مصنوعی و پردازش داده",
     "bio": " دانشجوی مهندسی کامپیوتر و توسعه‌دهنده Python چنپین تجربه عملی در برنامه‌نویسی، توسعه Backend، تحلیل داده و علم داده. علاقه‌مند به طراحی و پیاده‌سازی راهکارهای نرم‌افزاری مقیاس‌پذیر و تبدیل داده‌ها به بینش‌های کاربردی.",
-    "avatarUrl": "assets/media/avatar.jpg",
+    "avatarUrl": "assets/media/avatar.png",
     "primaryCtaText": "مشاهده پروژه‌ها",
     "primaryCtaLink": "#projects",
     "secondaryCtaText": "ارتباط با من",
