@@ -174,15 +174,15 @@
             <form id="contact-form">
               <div class="form-group">
                 <label for="cf-name">نام و نام خانوادگی شما</label>
-                <input type="text" id="cf-name" class="form-control" placeholder="مثلا: علی محمدی" required />
+                <input type="text" id="cf-name" name="name" class="form-control" placeholder="مثلا: علی محمدی" autocomplete="name" required />
               </div>
               <div class="form-group">
-                <label for="cf-email">ایمیل یا آیدی تلگرام شما</label>
-                <input type="text" id="cf-email" class="form-control" placeholder="example@gmail.com / @username" required />
+                <label for="cf-email">ایمیل شما</label>
+                <input type="email" id="cf-email" name="email" class="form-control" placeholder="example@gmail.com" autocomplete="email" required />
               </div>
               <div class="form-group">
                 <label for="cf-message">توضیحات پروژه یا پیام شما</label>
-                <textarea id="cf-message" class="form-control" rows="4" placeholder="پیام خود را بنویسید..." required></textarea>
+                <textarea id="cf-message" name="message" class="form-control" rows="4" placeholder="پیام خود را بنویسید..." required></textarea>
               </div>
               <button type="submit" class="btn btn-primary" style="width: 100%;">ارسال پیام ↗</button>
             </form>

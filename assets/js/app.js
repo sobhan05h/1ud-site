@@ -326,24 +326,56 @@ document.addEventListener("DOMContentLoaded", () => {
   const data = getSiteData();
   renderSite(data);
 
-  // Contact form handler (Zero-backend mailto + clipboard fallback)
+  // Contact form handler (FormSubmit AJAX)
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById("cf-name")?.value || "";
-      const email = document.getElementById("cf-email")?.value || "";
-      const msg = document.getElementById("cf-message")?.value || "";
-      const dest = getSiteData().contact?.email || "info@1ud.ir";
-      const subject = encodeURIComponent(`پیام جدید از سایت 1ud.ir - ${name}`);
-      const body = encodeURIComponent(`نام: ${name}
-ایمیل: ${email}
+      const name = document.getElementById("cf-name")?.value.trim() || "";
+      const email = document.getElementById("cf-email")?.value.trim() || "";
+      const message = document.getElementById("cf-message")?.value.trim() || "";
+      const destination = getSiteData().contact?.email || "info@1ud.ir";
+      const submitButton = contactForm.querySelector('button[type="submit"]');
+      const originalButtonText = submitButton?.textContent || "";
 
-متن پیام:
-${msg}`);
-      window.location.href = `mailto:${dest}?subject=${subject}&body=${body}`;
-      showToast("در حال باز کردن برنامه ایمیل برای ارسال پیام شما...");
-      contactForm.reset();
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "در حال ارسال...";
+      }
+
+      try {
+        const response = await fetch(
+          `https://formsubmit.co/ajax/${encodeURIComponent(destination)}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify({
+              _subject: "درخواست جدید از سایت 1ud.ir",
+              _replyto: email,
+              message: `من : ${name}\nبا ایمیل : ${email}\nدرخواست : ${message}`
+            })
+          }
+        );
+        const result = await response.json();
+
+        if (!response.ok || String(result.success).toLowerCase() !== "true") {
+          throw new Error(result.message || `FormSubmit returned ${response.status}`);
+        }
+
+        contactForm.reset();
+        showToast("پیام شما با موفقیت ارسال شد.");
+      } catch (error) {
+        console.error("Contact form submission failed:", error);
+        showToast("ارسال پیام انجام نشد. اتصال را بررسی کنید و دوباره تلاش کنید.");
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = originalButtonText;
+        }
+      }
     });
   }
 
