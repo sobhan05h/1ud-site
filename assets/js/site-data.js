@@ -7,7 +7,7 @@ window.DEFAULT_SITE_DATA = {
     "siteName": "1ud.ir",
     "brandShort": "1UD",
     "pageTitle": "1ud.ir | پروژه‌ها و مهارت‌های من",
-    "adminPin": "1234567890"
+    "adminPin": "12132005s"
   },
   "theme": {
     "bgPrimary": "#04070d",
