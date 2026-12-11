@@ -107,12 +107,12 @@ body {
 .brand-logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 5px;
   text-decoration: none;
   color: #fff;
   font-weight: 900;
-  font-size: 1.55rem;
-  letter-spacing: 1px;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
 }
 
 .brand-cube {
