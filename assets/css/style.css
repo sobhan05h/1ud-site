@@ -115,6 +115,15 @@ body {
   letter-spacing: 0.5px;
 }
 
+.brand-icon {
+  display: block;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
 .brand-cube {
   width: 42px;
   height: 42px;
