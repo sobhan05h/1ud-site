@@ -1,14 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useReducedMotion, useScroll, useMotionValueEvent } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import OrbFallback from "./OrbFallback";
 
-/** The 3D scene loads only in the browser, after the page has rendered. */
+/** Loads only in the browser. Until it is ready, the area stays empty, so no placeholder logo flashes. */
 const BrandScene = dynamic(() => import("../three/BrandScene"), {
   ssr: false,
-  loading: () => <OrbFallback />,
+  loading: () => null,
 });
 
 function supportsWebGL(): boolean {
@@ -24,9 +24,11 @@ export default function HeroVisual({ label }: { label: string }) {
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [compact, setCompact] = useState(false);
   const [active, setActive] = useState(true);
+  const [ready, setReady] = useState(false);
   const reduced = useReducedMotion();
   const container = useRef<HTMLDivElement>(null);
   const progress = useRef(0.5);
+  const handleReady = useCallback(() => setReady(true), []);
 
   // Scroll progress is stored in a ref. The 3D scene reads it each frame, so React does not re-render on scroll.
   const { scrollYProgress } = useScroll({ target: container, offset: ["start end", "end start"] });
@@ -55,11 +57,12 @@ export default function HeroVisual({ label }: { label: string }) {
   return (
     <div ref={container} className="relative mx-auto aspect-square w-full max-w-[560px]" role="img" aria-label={label}>
       <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(57,139,255,0.18),transparent_62%)]" aria-hidden="true" />
+      {webgl === false ? <OrbFallback /> : null}
       {webgl ? (
-        <BrandScene compact={compact} reduced={Boolean(reduced)} progress={progress} active={active} />
-      ) : (
-        <OrbFallback />
-      )}
+        <div className={`absolute inset-0 transition-opacity duration-1000 ease-out ${ready ? "opacity-100" : "opacity-0"}`}>
+          <BrandScene compact={compact} reduced={Boolean(reduced)} progress={progress} active={active} onReady={handleReady} />
+        </div>
+      ) : null}
     </div>
   );
 }

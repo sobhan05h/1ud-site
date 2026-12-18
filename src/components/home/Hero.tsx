@@ -38,15 +38,15 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: Dictionar
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-fg-muted">{dict.hero.eyebrow}</p>
           </Reveal>
 
-          <h1 className="mt-5 text-balance text-5xl font-semibold leading-[1.02] tracking-editorial text-fg sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+          <h1 className="mt-5 text-balance text-[clamp(2.4rem,12vw,3.5rem)] font-semibold leading-[1.02] tracking-editorial text-fg sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
             <SplitWords as="span" className="block" text={t(hero.headline, locale)} accentLast delay={0.25} />
           </h1>
 
           <Reveal direction="blur" delay={0.6}>
-            <p className="mt-6 text-xl font-medium tracking-wide text-brand-cyan md:text-2xl">{t(hero.supporting, locale)}</p>
+            <p className="mt-6 text-[clamp(1.05rem,5vw,1.35rem)] font-medium tracking-wide text-brand-cyan md:text-2xl">{t(hero.supporting, locale)}</p>
           </Reveal>
           <Reveal direction="up" delay={0.7}>
-            <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-fg-muted md:text-lg">{t(hero.intro, locale)}</p>
+            <p className="mt-6 max-w-xl text-pretty text-[clamp(0.95rem,4.2vw,1.125rem)] leading-relaxed text-fg-muted md:text-lg">{t(hero.intro, locale)}</p>
           </Reveal>
 
           <Reveal direction="up" delay={0.85}>
@@ -65,26 +65,26 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: Dictionar
             </div>
           </Reveal>
 
-          <Reveal direction="end" delay={1}>
-            <div className="surface mt-12 flex max-w-xl items-center gap-5 rounded-2xl p-5">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-electric to-brand-blue text-lg font-semibold text-white" aria-hidden="true">
+          <Reveal direction="up" delay={1}>
+            <div className="surface mt-[clamp(1.5rem,8vw,3rem)] flex max-w-xl items-center gap-[clamp(0.75rem,4vw,1.25rem)] rounded-2xl p-[clamp(0.75rem,4vw,1.25rem)]">
+              <div className="flex h-[clamp(2.75rem,13vw,3.5rem)] w-[clamp(2.75rem,13vw,3.5rem)] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-electric to-brand-blue text-lg font-semibold text-white" aria-hidden="true">
                 {founderInitial}
               </div>
               <div className="min-w-0">
                 <p className="text-xs uppercase tracking-[0.18em] text-brand-cyan">{t(hero.founderLabel, locale)}</p>
-                <p className="mt-1 text-lg font-semibold text-fg">{t(hero.founderName, locale)}</p>
+                <p className="mt-1 text-[clamp(0.95rem,4.6vw,1.125rem)] font-semibold text-fg">{t(hero.founderName, locale)}</p>
                 <p className="mt-0.5 text-sm text-fg-muted">{t(hero.founderRole, locale)}</p>
               </div>
             </div>
           </Reveal>
 
           <Stagger step={0.1} delay={1.05} className="mt-12 max-w-xl">
-            <dl className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
+            <dl className="grid grid-cols-2 gap-x-[clamp(1rem,6vw,2rem)] gap-y-6 sm:grid-cols-4">
               {hero.stats.map((stat) => (
                 <StaggerItem key={stat.id} direction="up" distance={16}>
                   <div className="border-s border-white/10 ps-4">
                     <dt className="sr-only">{t(stat.label, locale)}</dt>
-                    <dd className="text-2xl font-semibold tracking-editorial text-fg">
+                    <dd className="text-[clamp(1.25rem,6.5vw,1.5rem)] font-semibold tracking-editorial text-fg">
                       <CountUp value={t(stat.value, locale)} locale={locale} />
                     </dd>
                     <dd className="mt-1 text-xs leading-snug text-fg-muted">{t(stat.label, locale)}</dd>

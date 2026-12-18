@@ -36,11 +36,11 @@ function directional(direction: Direction, distance: number, dir: "rtl" | "ltr",
         shown.y = 0;
         break;
       case "start":
-        hidden.x = sign * distance;
+        hidden.x = sign * distance * 0.5;
         shown.x = 0;
         break;
       case "end":
-        hidden.x = -sign * distance;
+        hidden.x = -sign * distance * 0.5;
         shown.x = 0;
         break;
       case "scale":

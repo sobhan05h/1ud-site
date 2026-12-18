@@ -15,19 +15,22 @@ function seededRandom(seed: number) {
 }
 
 /** Local studio reflections generated in code. No HDR file is fetched at runtime. */
-function StudioEnvironment() {
+function StudioEnvironment({ onReady }: { onReady?: () => void }) {
   const gl = useThree((state) => state.gl);
   const scene = useThree((state) => state.scene);
   useEffect(() => {
     const pmrem = new THREE.PMREMGenerator(gl);
     const texture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = texture;
+    // Let a few frames render with the reflections in place before the scene is shown.
+    const timer = window.setTimeout(() => onReady?.(), 250);
     return () => {
+      window.clearTimeout(timer);
       scene.environment = null;
       texture.dispose();
       pmrem.dispose();
     };
-  }, [gl, scene]);
+  }, [gl, scene, onReady]);
   return null;
 }
 
@@ -163,11 +166,13 @@ export default function BrandScene({
   reduced = false,
   progress,
   active = true,
+  onReady,
 }: {
   compact?: boolean;
   reduced?: boolean;
   progress: MutableRefObject<number>;
   active?: boolean;
+  onReady?: () => void;
 }) {
   return (
     <Canvas
@@ -178,7 +183,7 @@ export default function BrandScene({
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
     >
       <fog attach="fog" args={["#070b13", 7, 13]} />
-      <StudioEnvironment />
+      <StudioEnvironment onReady={onReady} />
       <ambientLight intensity={0.35} />
       <directionalLight position={[3, 4, 5]} intensity={1.4} color="#e0ecff" />
       <pointLight position={[-3, -1.5, 2]} intensity={18} color="#398BFF" distance={12} decay={2} />
