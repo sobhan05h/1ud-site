@@ -1,0 +1,5 @@
+/  /fa  302
+/index.html  /fa  302
+# Admin studio is not part of the public site. Return a real 404 for it (forced, so it beats the prerendered file).
+/admin  /404.html  404!
+/admin/*  /404.html  404!

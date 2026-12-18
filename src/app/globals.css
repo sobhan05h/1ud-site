@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+html[lang="fa"] {
+  --font-sans: "Vazirmatn Variable", "Vazirmatn", "Tahoma", system-ui, sans-serif;
+}
+
+html {
+  position: relative;
+  background: #070b13;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #070b13;
+  color: #f4f7fc;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(57, 139, 255, 0.45);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #55d6ff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(143, 166, 199, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 166, 199, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #f4f7fc 15%, #8fb8ff 55%, #55d6ff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hairline {
+  border-color: rgba(143, 166, 199, 0.14);
+}
+
+.surface {
+  background: linear-gradient(180deg, rgba(17, 29, 48, 0.72), rgba(12, 20, 34, 0.72));
+  border: 1px solid rgba(143, 166, 199, 0.14);
+}
+
+.reveal-line {
+  background: linear-gradient(90deg, transparent, rgba(85, 214, 255, 0.5), transparent);
+  height: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Anchor targets sit below the fixed header. */
+html {
+  scroll-padding-top: 6.5rem;
+}
+
+/* Persian letters must join. Editorial tracking is for Latin text only. */
+html[lang="fa"] [class*="tracking-"] {
+  letter-spacing: 0 !important;
+}
+
+/* Underline that draws from the start side on hover. */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -4px;
+  height: 1px;
+  background: linear-gradient(90deg, #55d6ff, #398bff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[dir="rtl"] .link-underline::after {
+  transform-origin: right;
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* No-JavaScript fallback: static HTML shows content even before hydration. */

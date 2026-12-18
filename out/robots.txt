@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+
+Host: https://1ud.ir
+Sitemap: https://1ud.ir/sitemap.xml
