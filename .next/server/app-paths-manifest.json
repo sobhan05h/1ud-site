@@ -1,6 +1,6 @@
 {
-  "/icon.svg/route": "app/icon.svg/route.js",
-  "/page": "app/page.js",
-  "/[locale]/page": "app/[locale]/page.js",
-  "/[locale]/contact/page": "app/[locale]/contact/page.js"
+  "/manifest.webmanifest/route": "app/manifest.webmanifest/route.js",
+  "/icon.png/route": "app/icon.png/route.js",
+  "/(admin)/admin/page": "app/(admin)/admin/page.js",
+  "/[locale]/page": "app/[locale]/page.js"
 }

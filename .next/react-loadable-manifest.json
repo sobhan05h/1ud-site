@@ -1,22 +1,20 @@
 {
-  "../node_modules/@react-three/drei/core/VideoTexture.js -> hls.js": {
-    "id": "../node_modules/@react-three/drei/core/VideoTexture.js -> hls.js",
-    "files": []
-  },
-  "../node_modules/@react-three/drei/web/FaceLandmarker.js -> @mediapipe/tasks-vision": {
-    "id": "../node_modules/@react-three/drei/web/FaceLandmarker.js -> @mediapipe/tasks-vision",
-    "files": []
-  },
-  "components/sections/Universe.tsx -> @/components/three/UniverseScene": {
-    "id": "components/sections/Universe.tsx -> @/components/three/UniverseScene",
+  "admin/AdminStudio.tsx -> jszip": {
+    "id": "admin/AdminStudio.tsx -> jszip",
     "files": [
-      "static/chunks/_app-pages-browser_src_components_three_UniverseScene_tsx.js"
+      "static/chunks/_app-pages-browser_node_modules_jszip_dist_jszip_min_js.js"
     ]
   },
-  "components/three/HeroScene.tsx -> @/components/three/BrandScene": {
-    "id": "components/three/HeroScene.tsx -> @/components/three/BrandScene",
+  "components/home/HeroVisual.tsx -> ../three/BrandScene": {
+    "id": "components/home/HeroVisual.tsx -> ../three/BrandScene",
     "files": [
       "static/chunks/_app-pages-browser_src_components_three_BrandScene_tsx.js"
+    ]
+  },
+  "components/home/UniverseSection.tsx -> ../three/UniverseScene": {
+    "id": "components/home/UniverseSection.tsx -> ../three/UniverseScene",
+    "files": [
+      "static/chunks/_app-pages-browser_src_components_three_UniverseScene_tsx.js"
     ]
   }
 }
